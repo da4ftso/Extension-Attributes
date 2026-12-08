@@ -1,13 +1,14 @@
 #!/bin/bash
 
-# Description: Extension Attribute to report the installed version of the Nexthink agent, or Not Installed.
-
 config="/Library/Application Support/Nexthink/config.json"
 
 if [ -f "$config" ]; then
-	version=$(/usr/bin/awk '/version/ { print $NF } ' "$config" | tr -d '",' )
+
+	version=$(/usr/bin/awk '/version/ { gsub(/[",]/, "", $NF); print $NF; exit }' "$config")
+
 else
-	version="Not Installed"
+
+	version=""
 fi
 
 echo "<result>$version</result>"
